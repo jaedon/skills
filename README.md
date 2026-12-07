@@ -7,6 +7,7 @@ This repository contains reusable skills for AI agents. Each skill provides guid
 | Skill | Use it when |
 | --- | --- |
 | [C Rebuild](skills/c-rebuild/SKILL.md) | You need to map, analyze, rebuild, or verify a legacy C program. Use the `graph`, `analyze`, `implement`, or `verify` command. |
+| [Korean Only](skills/korean-only/SKILL.md) | You need assistant replies to stay in Korean for the current conversation until you disable the mode. |
 
 `c-rebuild` provides four commands in one chain: `graph` → `analyze` → `implement` → `verify`. Each command can also run on its own.
 

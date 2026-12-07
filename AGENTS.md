@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-This repository contains skills. Each skill has its own directory under `skills/` and uses a `SKILL.md` file as its main guide. A skill can also include supporting resources in its directory. The current tree holds one skill, `c-rebuild`, with its command guides under `skills/c-rebuild/commands/`.
+This repository contains skills. Each skill has its own directory under `skills/` and uses a `SKILL.md` file as its main guide. A skill can also include supporting resources in its directory. The current tree holds skills, including `c-rebuild` and `korean-only`. The `c-rebuild` skill includes command guides under `skills/c-rebuild/commands/`.
 
 Keep each skill's instructions in its own directory. Put shared material in a separate file under `skills/` only when more than one skill uses it. Link to that file from each relevant `SKILL.md`.
 
