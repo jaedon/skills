@@ -1,6 +1,7 @@
 ---
 name: korean-only
 description: Use for /korean-only, $korean-only, or explicit requests for Korean-only replies. Applies throughout the conversation until disabled.
+disable-model-invocation: true
 ---
 
 # Korean Only

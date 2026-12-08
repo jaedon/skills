@@ -2,6 +2,7 @@
 name: c-rebuild
 description: "Analyze and reimplement legacy C programs through four commands: graph, analyze, implement, and verify. Use when mapping call flow and state in C source, writing a source-backed behavioral specification, rebuilding a program from that specification, or verifying compatibility against the original program."
 argument-hint: "<graph|analyze|implement|verify>"
+disable-model-invocation: true
 ---
 
 # C Rebuild
