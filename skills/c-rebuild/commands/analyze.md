@@ -26,7 +26,8 @@ The default output is `specs/behavior.md`. Use a different path only when the us
 - Trace the main execution paths from inputs to outputs and side effects.
 - Inspect platform and compiler conditionals, feature flags, and generated code when they affect behavior.
 - Do not modify source, build, test, or configuration files. Write only the requested specification and any explicitly requested analysis report.
-- Do not run unknown binaries or scripts automatically. Inspect their purpose first. If execution is needed, use a disposable workspace and follow repository safety rules.
+- Do not run unknown binaries or scripts automatically. Inspect their purpose first. If execution is needed, use a disposable workspace, avoid unnecessary network access or elevated privileges, and follow repository safety rules.
+- Do not record secrets, credentials, tokens, private keys, or other sensitive values in the specification. Redact sensitive environment values and command arguments in captured evidence.
 
 ### 3. Gather behavioral evidence
 
@@ -57,7 +58,7 @@ When evidence conflicts, state the conflict and list the decision needed. Do not
 
 ### 5. Write the specification
 
-Create `specs/behavior.md` with these sections, adapting them to the program:
+Create the specification at the specification path (default `specs/behavior.md`) with these sections, adapting them to the program:
 
 1. Purpose and scope
 2. Build and run environment
@@ -81,6 +82,15 @@ For complex behavior, include tables or examples. Describe required outcomes, no
 - Make sure that assumptions are visible and that unresolved decisions are not written as requirements.
 - Make sure that the specification does not prescribe a specific design unless a design constraint is part of the requirements.
 
+## Completion criteria
+
+- The specification was written to the specification path (default `specs/behavior.md`).
+- The command did not edit source, build, test, or configuration files.
+- Each in-scope feature documents inputs, expected behavior, outputs, and error behavior where relevant.
+- Claims are labeled **Confirmed**, **Inferred**, or **Unknown**, with evidence or an explicit uncertainty note.
+- Conflicts, assumptions, and unresolved decisions are recorded explicitly and are not written as requirements.
+- The completion report names `implement` as the next command.
+
 ## Completion report
 
 When the specification is complete, report:
@@ -91,4 +101,4 @@ When the specification is complete, report:
 - Open questions that block or affect reimplementation.
 - Important behaviors that could not be confirmed.
 
-Do not begin implementation in this workflow. Name `implement` as the next command. The implementation run must use the reviewed specification as its requirements and must resolve any blocking unknowns first.
+Do not begin implementation in this workflow. The implementation run must use the reviewed specification as its requirements and must resolve any blocking unknowns first.

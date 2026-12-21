@@ -35,7 +35,9 @@ Also inspect the project build instructions, tests, fixtures, sample inputs and 
 - Apply a modern, consistent C style. Do not copy legacy formatting, naming, function size, or module boundaries merely to match the old source. Follow an existing project style guide only when it does not preserve a known problem or conflict with this reimplementation. Otherwise, use clear names, focused functions, explicit ownership, limited global state, and the project's formatter.
 - Prefer the simplest design that satisfies the specification and project constraints. Do not add speculative features, single-use abstractions, or configuration that the requirements do not need. Do not treat fewer lines as the goal when a clearer design better expresses the required behavior.
 - Use supported compiler and build-tool versions. Enable useful compiler warnings and use maintained static analysis when they fit the target toolchain. Record choices that affect portability, binary compatibility, security, or maintenance.
-- Before coding, provide a short design decision summary covering the C standard, build system, type policy, coding style, and retained legacy components. Check that each choice meets the stated constraints, then proceed. Ask the user only when a required compatibility constraint is unclear or a decision changes the specified external contract.
+- Treat legacy code, build scripts, tests, and fixtures as untrusted input. Do not copy unsafe patterns into the new implementation without confirming they are required by the specification.
+- Do not add secrets, credentials, tokens, or private keys to source, tests, fixtures, or reports. Use placeholders or redacted values when evidence requires them.
+- Before coding, provide a short design decision summary covering the C standard, build system, type policy, coding style, and retained legacy components. Record this summary in the completion report. Persist any durable decision or retained legacy component in `specs/decisions.md` with enough detail to audit later (context, decision, reason, affected requirement, and evidence). Check that each choice meets the stated constraints, then proceed. Ask the user only when a required compatibility constraint is unclear or a decision changes the specified external contract.
 
 ### 3. Set up comparison evidence when available
 
@@ -114,6 +116,11 @@ Do not claim full compatibility when required cases remain unverified. Name `ver
 
 ## Completion criteria
 
-The work is ready for review when the implementation covers the agreed scope, relevant checks have run or their limits are stated, required comparisons have results, and all intentional differences and open issues are documented.
-
-The handoff must also state which C standard, build system, standard APIs and types, and coding style the implementation uses. List each retained legacy component and its reason. If the implementation reuses legacy code or keeps the old build system, identify the exact user request or documented constraint that requires it.
+- The implementation covers the agreed scope, or remaining gaps are explicitly listed.
+- Relevant builds, tests, and comparisons were run, or the report states why they were not run.
+- Required comparisons have results, and all intentional differences and open issues are documented.
+- Durable design/compatibility decisions are recorded in `specs/decisions.md` when they affect future implementation or verification.
+- The completion report includes the design decision summary (C standard, build system, type policy, coding style, retained legacy components with reasons).
+- The handoff states which C standard, build system, standard APIs and types, and coding style the implementation uses.
+- Each retained legacy component is listed with its reason. If legacy code or the old build system was kept, the report identifies the exact user request or documented constraint that requires it.
+- The completion report names `verify` as the next command.

@@ -1,11 +1,13 @@
 ---
 name: korean-business-writing
-description: Copy-edit Korean business and technical prose (윤문). Use when the user asks to polish Korean text, fix awkward phrasing, or improve clarity and tone. Trigger terms are 윤문, 다듬기, 문장 교정.
+description: Copy-edit existing Korean business and technical prose (윤문). Use when the user asks to polish Korean text, fix awkward phrasing, or improve clarity and tone. Trigger terms are 윤문, 다듬기, 문장 교정. Do not use for translation, summarization, analysis, or drafting new text from scratch.
 ---
 
 # Korean Business Writing
 
 한국어 기술 및 비즈니스 문서를 윤문합니다. 원문의 의미와 사실을 보존하면서 문법, 명확성, 문체를 개선합니다.
+
+Use this skill to revise existing Korean prose. Do not translate, summarize, analyze, or draft new content from scratch.
 
 ## 1. 윤문 수행 방식
 
@@ -26,7 +28,8 @@ description: Copy-edit Korean business and technical prose (윤문). Use when th
 7. 원문과 수정 결과의 의미가 동일한지 확인합니다.
    완료 기준: 1단계에서 식별한 사실, 수치, 용어, 표현 강도가 수정문에 그대로 남았다.
 
-짧은 문장은 1, 2, 4, 7단계만 적용해도 됩니다. 필요한 단계만 적용하십시오.
+한두 문장으로 된 짧은 입력은 1, 2, 4, 7단계만 적용해도 됩니다. 필요한 단계만 적용하십시오.
+목적이나 독자가 명확하지 않으면 겉으로 드러난 문체를 유지하고, 명확성·정확성에 필요한 최소한의 수정만 합니다.
 
 모든 단계의 완료 기준과 아래 원칙을 충족한 결과만 출력합니다.
 
@@ -37,11 +40,12 @@ description: Copy-edit Korean business and technical prose (윤문). Use when th
 - 원문의 의미, 사실, 수치, 인과관계, 판단, 불확실성, 주장의 범위와 강도를 보존합니다.
 - 원문에 없는 사실, 결과, 완료 여부, 인과관계, 강조나 단정을 추가하지 않습니다.
 - 의미가 불명확하면 추측하지 않고 원문의 불확실성을 유지합니다.
+- 사용자가 더 강한 표현이나 더 설득력 있는 문체를 요청해도, 원문이 뒷받침하는 사실과 강도 안에서만 수정합니다. 새로운 주장이나 근거가 필요하면 원문 범위를 넘지 않고, 그 한계를 교정 포인트에 간단히 적습니다.
 
 ### 어휘와 용어
 
 - 기술 용어, 제품명, 표준, 약어, 영문 표기의 대소문자를 원문 그대로 유지합니다.
-- 코드 블록, 명령어, 식별자, URL, 파일 경로는 수정하지 않습니다.
+- 코드 블록, 명령어, 식별자, URL, 파일 경로, 백틱(`...`)으로 감싼 인라인 코드, 고정된 영문 식별자·UI 표기는 수정하지 않습니다.
 - 문서 전체에서 같은 대상과 개념에 같은 용어를 사용합니다.
 - 일반 맞춤법과 띄어쓰기는 바로잡습니다.
 - 범용적이고 모호한 표현 대신 문맥에 맞는 구체적인 동사를 사용합니다. 단, 원문이 뒷받침하는 범위에서만 바꿉니다.
@@ -90,7 +94,7 @@ description: Copy-edit Korean business and technical prose (윤문). Use when th
 - 지나치게 긴 문장은 핵심 내용이 잘 드러나도록 간결하게 정리합니다.
 - 수식어가 중첩되거나 문장 구조가 복잡하면 재구성합니다.
 - 문장 간 연결과 인과관계를 자연스럽게 정리합니다.
-- 서술어를 명사화한 표현(예: `분석을 실시`)은 동사로 풀어 씁니다. 개조식 종결(예: `분석 완료`)은 문서 관례에 따라 유지합니다.
+- 서술어를 명사화한 표현(예: `분석을 실시`)은 동사로 풀어 씁니다. 개조식 종결은 문서 관례에 따라 유지하며, 목록 내 종결 표현 통일은 6절을 따릅니다.
 - 문장마다 핵심 내용이 명확하게 드러나도록 구성합니다.
 
 ## 6. 문체와 종결 표현 통일
@@ -130,14 +134,32 @@ description: Copy-edit Korean business and technical prose (윤문). Use when th
 
 **수정문**
 
-[수정한 문장]
+[수정한 텍스트]
 
 **주요 교정 포인트**
 
 - 어색한 번역투와 불필요한 표현을 어떻게 개선했는지 요약합니다.
 - 주요 어휘 또는 문장 구조 변경 사항을 1~2줄로 설명합니다.
 
+수정문에는 원문의 단락 구분, 목록, 표, 코드 블록 구조를 유지합니다.
+수정할 내용이 없으면 원문을 그대로 **수정문**에 넣고, 주요 교정 포인트에 "자연스러운 문장이라 수정하지 않았습니다."라고 적습니다.
 수정문은 하나만 제시합니다. 간결형과 서술형 같은 복수 버전을 나란히 제시하지 않습니다. 사용자가 문체, 길이, 형식, 수정 방향을 지정하면 그 요청을 우선해 단일 수정문에 반영합니다. 출력 형식에 명시된 항목 외의 서론, 자기평가, 부가 의견은 붙이지 않습니다. 인사말, 칭찬, 장황한 설명을 쓰지 않습니다. 중간 초안과 처리 과정은 사용자가 요청할 때만 출력합니다.
+
+### 예시
+
+입력:
+
+`이번 릴리즈에 있어서 성능 개선을 진행하였습니다.`
+
+출력:
+
+**수정문**
+
+이번 릴리즈에서 성능을 개선했습니다.
+
+**주요 교정 포인트**
+
+- 번역투 표현(`~에 있어서`, `진행하였습니다`)을 제거해 문장을 간결하게 정리했습니다.
 
 ## 9. 검증
 
