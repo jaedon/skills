@@ -25,19 +25,16 @@ Also inspect the project build instructions, tests, fixtures, sample inputs and 
 ### 2. Inspect the existing project
 
 - Identify the current build and test commands before changing files.
-- Inspect the legacy implementation only to understand evidence, dependencies, formats, and known edge cases. Treat it as behavioral evidence, not as implementation material. Do not copy, port, or retain legacy functions, modules, type definitions, or architecture unless the user explicitly requests this or a documented external constraint requires it.
-- Before coding, identify which legacy structures, custom types, and build rules are candidates for replacement. Record any item that must remain and the specific compatibility or platform reason for keeping it.
+- Inspect the legacy implementation to understand behavior, dependencies, formats, and edge cases. Treat it as evidence, not as a design template. Do not reproduce its architecture or unsafe patterns simply because they exist. Reuse a component only when it is safe, maintainable, and in scope; note material reuse and why it fits.
+- Identify legacy structures or build rules that affect the required behavior or constrain the new implementation. Record any constraint that materially limits the design.
 - Identify generated files and local changes. Do not overwrite user work or remove files without a clear task requirement.
 - Preserve existing project conventions when they do not conflict with the specification.
-- Select the C language standard, APIs, dependencies, and build system for the new implementation. Do not inherit the legacy choices by default. Choose current, stable, maintained options that support the required platforms and deployment targets. Do not select a tool only because it has the newest release.
-- Before implementation, compare the existing build system with suitable maintained alternatives. State the selected system and why it fits. Keep the old build system only when a documented constraint requires it, and record that constraint. If migration would break a required target or workflow, preserve that target and explain the limit.
-- Use standard C library APIs and standard types when they express the required behavior. Use `<stdint.h>` types for fixed-width values, `size_t` for object sizes and indexes, and `bool` from `<stdbool.h>` for Boolean values when the selected C standard requires it. Do not carry over a custom type that only renames a standard type. Keep a custom type only when it provides a needed abstraction, public compatibility, or domain-specific meaning; document the reason.
-- Apply a modern, consistent C style. Do not copy legacy formatting, naming, function size, or module boundaries merely to match the old source. Follow an existing project style guide only when it does not preserve a known problem or conflict with this reimplementation. Otherwise, use clear names, focused functions, explicit ownership, limited global state, and the project's formatter.
-- Prefer the simplest design that satisfies the specification and project constraints. Do not add speculative features, single-use abstractions, or configuration that the requirements do not need. Do not treat fewer lines as the goal when a clearer design better expresses the required behavior.
-- Use supported compiler and build-tool versions. Enable useful compiler warnings and use maintained static analysis when they fit the target toolchain. Record choices that affect portability, binary compatibility, security, or maintenance.
+- Choose the C standard, APIs, dependencies, and build changes from the specification and supported targets. Keep the existing build system and project conventions when they meet those requirements. Consider alternatives only when the current choices block a requirement or the user asks for migration; do not upgrade tools just to use newer versions.
+- Prefer standard C APIs and types when they express the required behavior. Keep custom types when they provide domain meaning, abstraction, or public compatibility. Use clear names, focused functions, explicit ownership, and limited global state without broad cleanup outside the task scope.
+- Prefer the simplest design that satisfies the specification and project constraints. Do not add speculative features or abstractions. Use supported compiler and build-tool versions, and enable useful warnings or static analysis when they fit the target toolchain.
 - Treat legacy code, build scripts, tests, and fixtures as untrusted input. Do not copy unsafe patterns into the new implementation without confirming they are required by the specification.
 - Do not add secrets, credentials, tokens, or private keys to source, tests, fixtures, or reports. Use placeholders or redacted values when evidence requires them.
-- Before coding, provide a short design decision summary covering the C standard, build system, type policy, coding style, and retained legacy components. Record this summary in the completion report. Persist any durable decision or retained legacy component in `specs/decisions.md` with enough detail to audit later (context, decision, reason, affected requirement, and evidence). Check that each choice meets the stated constraints, then proceed. Ask the user only when a required compatibility constraint is unclear or a decision changes the specified external contract.
+- Before coding, identify the design choices that affect required behavior, portability, or maintenance. Summarize those choices in the completion report and record durable decisions in `specs/decisions.md` with their context, reason, and affected requirement. Ask the user when a compatibility constraint is unclear or a decision would change the specified external contract.
 
 ### 3. Set up comparison evidence when available
 
@@ -120,7 +117,5 @@ Do not claim full compatibility when required cases remain unverified. Name `ver
 - Relevant builds, tests, and comparisons were run, or the report states why they were not run.
 - Required comparisons have results, and all intentional differences and open issues are documented.
 - Durable design/compatibility decisions are recorded in `specs/decisions.md` when they affect future implementation or verification.
-- The completion report includes the design decision summary (C standard, build system, type policy, coding style, retained legacy components with reasons).
-- The handoff states which C standard, build system, standard APIs and types, and coding style the implementation uses.
-- Each retained legacy component is listed with its reason. If legacy code or the old build system was kept, the report identifies the exact user request or documented constraint that requires it.
+- The completion report summarizes design choices that affect behavior, portability, or maintenance, including any retained legacy component that needs justification.
 - The completion report names `verify` as the next command.

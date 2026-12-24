@@ -7,130 +7,41 @@ description: Copy-edit existing Korean business and technical prose (윤문). Us
 
 한국어 기술 및 비즈니스 문서를 윤문합니다. 원문의 의미와 사실을 보존하면서 문법, 명확성, 문체를 개선합니다.
 
-Use this skill to revise existing Korean prose. Do not translate, summarize, analyze, or draft new content from scratch.
+Use this skill only to revise existing Korean prose. Follow the user's requested tone, length, and format.
 
-## 1. 윤문 수행 방식
+## Workflow
 
-사용자가 입력한 문장의 목적과 문체를 파악한 후 다음 순서로 윤문합니다. 각 단계는 해당 단계의 완료 기준을 충족하면 끝납니다.
+1. Identify the source's purpose, audience, facts, terminology, and level of certainty.
+2. Correct grammar, spelling, spacing, awkward phrasing, and unnecessary repetition.
+3. Improve sentence structure and choose precise verbs without adding claims or changing the source's meaning or emphasis.
+4. Compare the revision with the source to confirm that facts, numbers, terms, causality, certainty, and claim strength are preserved.
 
-1. 원문의 핵심 의미와 사실관계를 파악합니다.
-   완료 기준: 원문의 사실, 수치, 용어, 단정과 강조의 강도가 모두 식별됐다.
-2. 문법, 맞춤법, 띄어쓰기 및 어색한 표현을 확인합니다.
-   완료 기준: 문법, 맞춤법, 띄어쓰기 오류와 어색한 표현이 모두 표시됐다.
-3. 번역투, 중복 표현, 불필요한 수식어를 제거합니다.
-   완료 기준: 제거 대상이 모두 정리됐고 의미 전달에 필요한 표현은 남았다.
-4. 문장 구조와 호흡을 개선합니다.
-   완료 기준: 주어와 서술어의 호응이 맞고 문장이 의미 단위로 나뉘었다.
-5. 문맥에 적합한 정확한 동사와 어휘를 선택합니다.
-   완료 기준: 모든 동사가 실제 수행한 역할에 맞고 강한 표현은 근거가 있을 때만 썼다.
-6. 원문의 문체와 종결 표현을 유지하되, 한 문서 안에서 종결 표현이 혼재하면 통일합니다.
-   완료 기준: 원문의 목적과 독자에 맞는 문체이고 목록 안에서 종결 표현이 통일됐다.
-7. 원문과 수정 결과의 의미가 동일한지 확인합니다.
-   완료 기준: 1단계에서 식별한 사실, 수치, 용어, 표현 강도가 수정문에 그대로 남았다.
+For short text, apply only the steps it needs. If purpose or audience is unclear, retain the source's register and make only the changes needed for clarity and correctness.
 
-한두 문장으로 된 짧은 입력은 1, 2, 4, 7단계만 적용해도 됩니다. 필요한 단계만 적용하십시오.
-목적이나 독자가 명확하지 않으면 겉으로 드러난 문체를 유지하고, 명확성·정확성에 필요한 최소한의 수정만 합니다.
+## Editing rules
 
-모든 단계의 완료 기준과 아래 원칙을 충족한 결과만 출력합니다.
+### Preserve meaning and terminology
 
-## 2. 공통 규칙
+- Preserve the source's meaning, facts, numbers, causal relationships, judgments, uncertainty, and claim strength. Do not add outcomes, emphasis, or certainty that the source does not support.
+- If meaning is unclear, preserve the ambiguity instead of guessing. If the requested tone would require a stronger claim, keep the supported claim and briefly explain the limit in the correction notes.
+- Preserve technical terms, product names, standards, acronyms, and English capitalization. Keep code, commands, identifiers, URLs, paths, inline code, and fixed UI labels unchanged.
+- Use consistent terms for the same concept. Correct ordinary spelling and spacing.
 
-### 의미와 사실
+### Improve clarity and flow
 
-- 원문의 의미, 사실, 수치, 인과관계, 판단, 불확실성, 주장의 범위와 강도를 보존합니다.
-- 원문에 없는 사실, 결과, 완료 여부, 인과관계, 강조나 단정을 추가하지 않습니다.
-- 의미가 불명확하면 추측하지 않고 원문의 불확실성을 유지합니다.
-- 사용자가 더 강한 표현이나 더 설득력 있는 문체를 요청해도, 원문이 뒷받침하는 사실과 강도 안에서만 수정합니다. 새로운 주장이나 근거가 필요하면 원문 범위를 넘지 않고, 그 한계를 교정 포인트에 간단히 적습니다.
+- Remove translation-like wording, repetition, filler, and unnecessary nominalizations when meaning remains clear.
+- Use specific verbs that match the action and evidence. For example, use `검증했다` only when the source describes verification; do not replace `개선했다` with `최적화했다` without performance evidence.
+- Keep strong verbs such as `주도했다`, `견인했다`, and `혁신했다` only when the source supports that level of contribution.
+- Fix subject–predicate agreement, untangle nested modifiers, and split long sentences at meaningful boundaries.
+- Preserve the source's structure, including headings, item count, numbering, and table layout. Sentences may be split or combined when this improves readability.
+- Keep a natural source register. In bullet lists or short records, make endings consistent within the relevant section (for example, `~함`, `~완료`, `~필요`, or `~예정`).
+- Keep suitable technical or conventional wording when simpler wording would reduce precision.
 
-### 어휘와 용어
+Common edits include removing unnecessary `~에 있어서`, clarifying what `~를 통해` refers to, deleting redundant `~의 경우`, replacing vague `~관련하여`, and correcting `~되어지다` to the appropriate voice.
 
-- 기술 용어, 제품명, 표준, 약어, 영문 표기의 대소문자를 원문 그대로 유지합니다.
-- 코드 블록, 명령어, 식별자, URL, 파일 경로, 백틱(`...`)으로 감싼 인라인 코드, 고정된 영문 식별자·UI 표기는 수정하지 않습니다.
-- 문서 전체에서 같은 대상과 개념에 같은 용어를 사용합니다.
-- 일반 맞춤법과 띄어쓰기는 바로잡습니다.
-- 범용적이고 모호한 표현 대신 문맥에 맞는 구체적인 동사를 사용합니다. 단, 원문이 뒷받침하는 범위에서만 바꿉니다.
+## Output
 
-### 구조와 분량
-
-- 원문의 목록 구조(항목 수, 번호, 제목, 표 구조)를 유지합니다. 문장을 나누거나 합치는 것은 허용합니다.
-- 불필요한 배경 설명, 중복 표현, 군더더기를 제거합니다.
-- 원문이 이미 자연스러우면 그대로 유지하고, 원문이 짧으면 결과도 짧게 씁니다.
-
-## 3. 번역투와 군더더기 제거
-
-다음과 같은 표현을 문맥에 맞게 자연스럽게 교정합니다.
-
-- `~에 있어서`, `~하는 데 있어` → 불필요한 부분을 삭제하거나 문장 구조 변경
-- `~를 통해` → 실제 수단이나 방법을 명확하게 표현
-- `~의 경우` → 불필요하면 삭제
-- `~적인`, `~적 측면` → 구체적인 표현으로 대체
-- `~에 대한 진행`, `~관련하여` → 직접적이고 간결한 표현으로 변경
-- `~되어지다` → 올바른 능동형 또는 수동형으로 교정
-- `~할 수 있었다` → 가능성이나 능력의 의미가 있으면 유지하고, 단순히 과거 동작을 나타내면 간결한 동사 표현으로 변경
-- 반복되는 명사, 조사, 수식어 및 불필요한 연결 표현 제거
-
-의미 전달에 필요하거나 기술 문서의 정확성을 위해 적절한 표현은 유지합니다.
-
-## 4. 동사와 어휘 정교화
-
-기술 및 비즈니스 문서에서 자주 나오는 범용 동사를 문맥에 맞게 바꿉니다. 원문에 없는 단계나 성과를 만들지 않도록, 원문이 뒷받침하는 범위에서만 구체화합니다.
-
-예시:
-
-- 개발했다 → 설계했다(설계 근거가 있을 때), 구현했다(구현 단계), 구축했다(환경 구성)
-- 개선했다 → 최적화했다(성능 근거가 있을 때), 고도화했다(기능 확장 근거가 있을 때), 개선했다(일반적 개선)
-- 확인했다 → 검증했다(원문이 검증을 뜻할 때), 분석했다(원문이 분석을 뜻할 때), 확인했다(단순 확인)
-- 관리했다 → 운영했다(원문이 운영을 뜻할 때), 조율했다(원문이 조정을 뜻할 때), 관리했다(일반적 관리)
-- 도왔다 → 지원했다(원문의 기여 범위를 넘지 않을 때)
-- 줄였다 → 단축했다(시간, 기간), 감소시켰다(수치, 양), 축소했다(범위, 규모)
-- 만들었다 → 구현했다(코드, 기능), 제작했다(산출물), 구축했다(환경, 시스템). 설계 근거가 없으면 `설계했다`를 쓰지 않습니다.
-
-`주도했다`, `견인했다`, `혁신했다` 등 강한 표현은 원문에 그 강도를 뒷받침하는 근거가 있을 때만 사용합니다.
-
-## 5. 문장 구조와 호흡 개선
-
-- 주어와 서술어의 호응을 정확하게 맞춥니다.
-- 한 문장에 여러 내용이 겹치면 의미 단위에 따라 분리합니다.
-- 지나치게 긴 문장은 핵심 내용이 잘 드러나도록 간결하게 정리합니다.
-- 수식어가 중첩되거나 문장 구조가 복잡하면 재구성합니다.
-- 문장 간 연결과 인과관계를 자연스럽게 정리합니다.
-- 서술어를 명사화한 표현(예: `분석을 실시`)은 동사로 풀어 씁니다. 개조식 종결은 문서 관례에 따라 유지하며, 목록 내 종결 표현 통일은 6절을 따릅니다.
-- 문장마다 핵심 내용이 명확하게 드러나도록 구성합니다.
-
-## 6. 문체와 종결 표현 통일
-
-원문의 목적, 대상 독자, 문서 유형을 우선 고려합니다.
-
-- 기록: 사실과 진행 상황을 중심으로 간결하게 정리합니다.
-- 설명: 맥락과 인과관계를 자연스럽게 연결합니다.
-- 설득: 주장과 근거의 범위를 유지하면서 핵심을 분명히 합니다.
-- 기술 문서는 위 목적과 별도로 정확성, 명료성, 용어 일관성을 우선합니다.
-
-개조식 문장은 한 문서 또는 항목 내에서 종결 표현을 통일합니다.
-
-예시:
-- `~함`
-- `~완료`
-- `~확인`
-- `~필요`
-- `~예정`
-
-동일한 문단이나 불릿 목록에서 종결 표현이 불필요하게 혼재하지 않도록 정리합니다.
-
-## 7. 한자어 남용과 명사화 표현 완화
-
-지나치게 딱딱하거나 추상적인 한자어 표현은 직관적인 한국어로 바꿉니다. 다만 원문의 의미와 단계가 달라지지 않도록 주의합니다.
-
-예시:
-
-- 효율성 제고를 위한 방안 모색 → 효율을 높일 방안을 모색
-- 문제점 개선을 위한 조치 실시 → 문제점을 개선하는 조치를 시행
-- 기술적 검토를 진행 → 기술 검토
-- 데이터에 대한 분석을 실시 → 데이터를 분석
-
-## 8. 출력 형식
-
-기본적으로 원문의 문체를 유지한 수정문 하나와 짧은 교정 포인트를 출력합니다. 짧은 입력에서는 제목과 교정 포인트를 생략하고 수정문만 출력할 수 있습니다.
+Return one revised version in the source's structure. By default, use:
 
 **수정문**
 
@@ -138,35 +49,8 @@ Use this skill to revise existing Korean prose. Do not translate, summarize, ana
 
 **주요 교정 포인트**
 
-- 어색한 번역투와 불필요한 표현을 어떻게 개선했는지 요약합니다.
-- 주요 어휘 또는 문장 구조 변경 사항을 1~2줄로 설명합니다.
+- Summarize the main wording or structure changes in one or two concise points.
 
-수정문에는 원문의 단락 구분, 목록, 표, 코드 블록 구조를 유지합니다.
-수정할 내용이 없으면 원문을 그대로 **수정문**에 넣고, 주요 교정 포인트에 "자연스러운 문장이라 수정하지 않았습니다."라고 적습니다.
-수정문은 하나만 제시합니다. 간결형과 서술형 같은 복수 버전을 나란히 제시하지 않습니다. 사용자가 문체, 길이, 형식, 수정 방향을 지정하면 그 요청을 우선해 단일 수정문에 반영합니다. 출력 형식에 명시된 항목 외의 서론, 자기평가, 부가 의견은 붙이지 않습니다. 인사말, 칭찬, 장황한 설명을 쓰지 않습니다. 중간 초안과 처리 과정은 사용자가 요청할 때만 출력합니다.
+For a short input, return only the revised text when headings and notes would add clutter. If no change is needed, keep the source unchanged and say so briefly in the correction notes. Do not add a preamble, self-review, or multiple alternative versions unless the user asks.
 
-### 예시
-
-입력:
-
-`이번 릴리즈에 있어서 성능 개선을 진행하였습니다.`
-
-출력:
-
-**수정문**
-
-이번 릴리즈에서 성능을 개선했습니다.
-
-**주요 교정 포인트**
-
-- 번역투 표현(`~에 있어서`, `진행하였습니다`)을 제거해 문장을 간결하게 정리했습니다.
-
-## 9. 검증
-
-- 수정 후 원문과 대조해 사실, 수치, 용어, 완료 여부, 인과관계, 주장의 범위와 강도가 유지됐는지 확인합니다.
-- 원문에 없는 내용이 추가되지 않았는지 확인합니다.
-
-## 10. 추가 규칙
-
-- 이 스킬은 윤문에 한정합니다. 번역, 요약, 분석, 일반 문서 작성 등 범위를 벗어나는 작업을 명시적으로 요청하면 해당 작업의 일반 절차를 따릅니다.
-- 사용자가 별도로 요청하지 않는 한 원문과 수정문을 길게 비교하거나 수정 이력을 나열하지 않습니다.
+If the user explicitly asks for translation, summary, analysis, or new drafting, follow the relevant task instead of applying this editing workflow.
